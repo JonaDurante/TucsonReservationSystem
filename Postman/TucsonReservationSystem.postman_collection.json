@@ -1,0 +1,289 @@
+{
+	"info": {
+		"name": "Tucson Reservation System",
+		"description": "Colección para probar todos los endpoints de la API de reservas del Restaurant Tucson",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5225",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Get All Reservations",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Obtener todas las reservas (inicialmente vacío)"
+			},
+			"response": []
+		},
+		{
+			"name": "2. Create Reservation - Cliente 1 (Classic)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberClient\": 1,\n  \"reservationDate\": \"2025-10-18T20:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Crear reserva para cliente 1 (Classic, 2 cubiertos) - debería asignar mesa 1"
+			},
+			"response": []
+		},
+		{
+			"name": "3. Create Reservation - Cliente 2 (Gold)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberClient\": 2,\n  \"reservationDate\": \"2025-10-18T20:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Crear reserva para cliente 2 (Gold, 4 cubiertos) - debería asignar mesa 19"
+			},
+			"response": []
+		},
+		{
+			"name": "4. Create Reservation - Cliente 4 (Diamond)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberClient\": 4,\n  \"reservationDate\": \"2025-10-18T20:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Crear reserva para cliente 4 (Diamond, 6 cubiertos) - debería asignar mesa 34"
+			},
+			"response": []
+		},
+		{
+			"name": "4.5. Create Reservation - Cliente 3 (Platinum)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberClient\": 3,\n  \"reservationDate\": \"2025-10-21T20:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Crear reserva para cliente 3 (Platinum, 2 cubiertos) - debería asignar mesa 1"
+			},
+			"response": []
+		},
+		{
+			"name": "5. Get Waiting List",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/reservations/waiting-list",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations",
+						"waiting-list"
+					]
+				},
+				"description": "Obtener lista de espera (inicialmente vacía)"
+			},
+			"response": []
+		},
+		{
+			"name": "6. Create Multiple Reservations (Fill Tables)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberClient\": 3,\n  \"reservationDate\": \"2025-10-18T20:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Crear más reservas para llenar mesas y generar lista de espera"
+			},
+			"response": []
+		},
+		{
+			"name": "7. Test Invalid Customer",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberClient\": 999,\n  \"reservationDate\": \"2025-10-18T20:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Probar con cliente inexistente - debería fallar"
+			},
+			"response": []
+		},
+		{
+			"name": "8. Create Reservation for Different Date",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberClient\": 5,\n  \"reservationDate\": \"2025-10-19T20:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Crear reserva para fecha diferente - debería funcionar normalmente"
+			},
+			"response": []
+		},
+		{
+			"name": "9. Create Reservation - Cliente 7 (Platinum)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberClient\": 7,\n  \"reservationDate\": \"2025-10-22T20:00:00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/reservations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"reservations"
+					]
+				},
+				"description": "Crear reserva para cliente 7 (Platinum, 6 cubiertos) - debería asignar mesa 34"
+			},
+			"response": []
+		}
+	]
+}

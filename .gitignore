@@ -1,0 +1,18 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/TucsonReservationSystem.Tests/bin/Debug/net9.0
+/TucsonReservationSystem.Tests/obj
+*.pdf
+/TucsonReservationSystem.Infrastructure/bin/Debug/net9.0
+/TucsonReservationSystem.Infrastructure/obj
+/TucsonReservationSystem.Domain/obj
+/TucsonReservationSystem.Domain/bin/Debug/net9.0
+/TucsonReservationSystem.Application/bin/Debug/net9.0
+/TucsonReservationSystem.Application/obj
+/TucsonReservationSystem.Api/bin/Debug/net9.0
+/TucsonReservationSystem.Api/obj
+/.vs/ProjectEvaluation
+/.vs/HipodromoReservation
+/.vs/TucsonReservationSystem
